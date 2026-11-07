@@ -12,6 +12,7 @@
 // c'est l'ordre que readTree attend pour relire le fichier
 void saveTree(t_arbre a, char *nom_fichier)
 {
+
     // ouverture du fichier en écriture, en mode texte (fourni, à ne pas modifier)
     FILE *f = fopen(nom_fichier, "wt");
     if (f == NULL)
@@ -19,13 +20,34 @@ void saveTree(t_arbre a, char *nom_fichier)
         perror("Impossible de creer le fichier");
         return;
     }
-
     // À ÉCRIRE : le parcours en largeur de l'arbre, qui écrit une ligne par rameau
+    t_queue q;
+    t_rameau *cur;
+    t_rameau *fils;
+    int i;
+    q = createEmptyQueue();
     // première ligne, l'extrémité (x ; y) du pied :
-    //     fprintf(f, "%.2f %.2f\n", ..., ...);
+         fprintf(f, "%.2f %.2f\n", a.pied->x, a.pied->y);
+    enqueue(&q, a.pied);
+    while (isEmptyQueue(q) == 0) 
+    { 
+        cur = dequeue (&q);
+    for (i = 0; i < cur->nb_fils; i++) {
+        fils = cur->p_fils [i];
+
     // puis une ligne par rameau autre que le pied :
-    //     fprintf(f, "%d %d %d %.2f %.2f %d %d\n", num, saison, numéro du père, dir, longueur, gen, etat);
+       fprintf(f, "%d %d %d %.2f %.2f %d %d\n", 
+           fils->num, 
+           fils->saison, 
+           cur->num, //numero du pere
+           fils->dir, 
+           fils->longueur, 
+           fils->gen, 
+           fils->etat);
     // un rameau ne connaît pas son père : écrivez la ligne de chaque fils au moment où vous traitez son père
+   enqueue(&q, fils); 
+        }
+    }
     // saveTree ne modifie pas l'arbre et ne le libère pas : il sert encore après la sauvegarde
     // à la fin du parcours, la file est vide et dequeue a déjà libéré ses cellules : rien d'autre à libérer
 
