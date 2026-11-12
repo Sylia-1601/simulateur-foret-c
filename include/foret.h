@@ -36,7 +36,34 @@ int columnOf(t_foret *f, float x);
  * @return la rangée, entre 0 et HMAX - 1
  */
 int rowOf(t_foret *f, float y);
-
 /* ---------------------------------------------------------------- à compléter : vos prototypes, à partir d'ici */
+
+void plantForest(t_foret *f, int seed, int identique);
+
+/**
+ * @brief fait pousser un arbre pendant une saison selon la lumière
+ * @param f : la forêt
+ * @param a : l'arbre à faire pousser
+ */
+void growSeasonInForest(t_foret *f, t_arbre_foret *a);
+
+/**
+ * @brief fait pousser toute la forêt pendant 1 saison
+ * @param f : la forêt
+ */
+void growForestSeason(t_foret *f);
+
+/**
+ * @brief simule la croissance de la forêt pendant plusieurs saisons
+ * @param f : la forêt
+ * @param S : le nombre de saisons
+ */
+void simulateForest(t_foret *f, int S);
+
+/**
+ * @brief libère la mémoire utilisée par la forêt
+ * @param f : la forêt
+ */
+void freeForest(t_foret *f);
 
 #endif //FORET_FORET_H
