@@ -70,4 +70,7 @@ void freeForest(t_foret *f);
 
 void addBranchToGrid(t_foret *f, t_rameau *r);
 void addTreeToGrid(t_foret *f, t_rameau *r);
+
+void computeLight(t_foret *f);
+double getLight(t_foret *f, t_rameau *r);
 #endif //FORET_FORET_H
