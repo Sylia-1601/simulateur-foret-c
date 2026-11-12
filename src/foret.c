@@ -40,3 +40,8 @@ void addBranchToGrid(t_foret *f, t_rameau *r) {
     if (f == NULL || r == NULL) return;
     f->occupation[rowOf(f, r->y)][columnOf(f, r->x)]++;
 }
+void addTreeToGrid(t_foret *f, t_rameau *r) {
+    if (f == NULL || r == NULL) return;
+    addBranchToGrid(f, r);
+    for (int i = 0; i < r->nb_fils; i++) addTreeToGrid(f, r->p_fils[i]);
+}
