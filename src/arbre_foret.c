@@ -4,7 +4,7 @@
 #include "arbre.h"
 #include "stdlib.h"
 #include "alea.h"
-#include "croissance_lumiere"
+#include "croissance_lumiere.h"
 
 float clampDirection(float);
 
@@ -70,4 +70,107 @@ void growSeason(t_arbre_foret *a, double lumiere)
     }
     a->step.buds = nouvelle_file;
     a->step.season++;
+}
+
+int countBranches(t_rameau *r) {
+    int total = 1;
+
+    for (int i = 0; i < r->nb_fils; i++) {
+        total = total + countBranches(r->p_fils[i]);
+    }
+    return total;
+}
+
+int countBuds(t_rameau *r) {
+
+    if (r->nb_fils ==0) {
+        return 1;
+    }
+    else {
+        int total = 0;
+
+        for (int i = 0; i < r->nb_fils; i++) {
+            total = total + countBuds(r->p_fils[i]);
+        }
+        return total;
+    }
+}
+
+int computeHeight(t_rameau *r)
+{
+    int max = r->gen;
+
+    for (int i = 0; i < r->nb_fils; i++) {
+        int h = computeHeight(r->p_fils[i]);
+        if (h > max) {
+            max = h;
+        }
+    }
+    return max;
+}
+
+float computeTop(t_rameau *r)
+{
+    float max = r->y;
+    for (int i = 0; i < r->nb_fils; i++) {
+        float t = computeTop(r->p_fils[i]);
+        if (t > max) {
+            max = t;
+        }
+    }
+    return max;
+}
+
+float computeXMax(t_rameau *r)
+{
+    float max = r->x;
+    for (int i = 0; i < r->nb_fils; i++) {
+        float m = computeXMax(r->p_fils[i]);
+        if (m > max) {
+            max = m;
+        }
+    }
+    return max;
+}
+
+float computeXMin(t_rameau *r)
+{
+    float min = r->x;
+    for (int i = 0; i < r->nb_fils; i++) {
+        float m = computeXMin(r->p_fils[i]);
+        if (m < min) {
+            min = m;
+        }
+    }
+    return min;
+}
+
+void freeBranches(t_rameau *r)
+{
+    for (int i = 0; i < r->nb_fils; i++) {
+        freeBranches(r->p_fils[i]);
+    }
+    free(r->p_fils);
+    free(r);
+}
+
+t_arbre_foret createForestTree(int id, float x, float y, int seed) {
+
+    t_arbre_foret a;
+
+    a.step = createTreeStep(x, y, seed);
+    a.id = id;
+    a.hauteur = 0;
+    a.cime = y;
+    axmin = x;
+    a.xmax = x;
+    a.nb_bourgeons = 1;
+    a.tronque = 0;
+
+    return a;
+
+}
+void freeForestTree(t_arbre_foret *a) {
+    clearBuds(&a->step);
+    freeBranches(a->step.tree.pied);
 }
