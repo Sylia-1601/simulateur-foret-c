@@ -4,6 +4,7 @@
 #include "foret.h"
 #include <stddef.h>
 #include <stdlib.h>
+#include "alea.h"
 
 /* ---------------------------------------------------------------- code fourni */
 
@@ -89,4 +90,24 @@ void computeLight(t_foret *f) {
 double getLight(t_foret *f, t_rameau *r) {
     if (f == NULL || r == NULL) return 1.0;
     return f->lumiere[rowOf(f, r->y)][columnOf(f, r->x)];
+}
+
+void plantForest(t_foret *f, int seed, int identique) {
+    if (f == NULL) return;
+    f->seed = seed;
+    f->saison = 0;
+    for (int i = 0; i < f->K; i++) {
+        float x = (float)i * (float)f->E + ((float)f->E / 2.0f);
+        f->trees[i] = createForestTree(i, x, 1.0f, seed);
+    }
+    randomInit((uint64_t)seed);
+    for (int i = 0; i < f->K; i++) {
+        if (!identique) {
+            float y = (float)randomBetween(0.5, 1.5);
+            f->trees[i].step.tree.pied->y = y;
+            f->trees[i].step.tree.pied->longueur = y;
+            f->trees[i].cime = y;
+        }
+        addBranchToGrid(f, f->trees[i].step.tree.pied);
+    }
 }
