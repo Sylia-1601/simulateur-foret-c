@@ -2,6 +2,7 @@
 
 #include <math.h>
 #include "foret.h"
+#include <stddef.h>
 
 /* ---------------------------------------------------------------- code fourni */
 
@@ -35,3 +36,7 @@ int rowOf(t_foret *f, float y)
 }
 
 /* ---------------------------------------------------------------- à compléter : vos fonctions, à partir d'ici */
+void addBranchToGrid(t_foret *f, t_rameau *r) {
+    if (f == NULL || r == NULL) return;
+    f->occupation[rowOf(f, r->y)][columnOf(f, r->x)]++;
+}
