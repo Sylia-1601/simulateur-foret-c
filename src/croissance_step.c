@@ -21,4 +21,31 @@ t_TreeStep createTreeStep (float x, float y, int seed){
     return step;
 
 }
-// code des fonctions exportées
+
+void growTreeStep(t_TreeStep *p) {
+    p->season = p->season + 1;
+    t_queue G = createEmptyQueue();
+
+    while (!isEmptyQueue(p->buds)) {
+        t_rameau *b = dequeue (&p->buds);
+
+        if (canGrow(95)) {
+            //est-ce que le bourgeon pousse cette saison ?//
+            int n = howManyBranches (70,25); // si oui alors on calcule le nbre de branches//
+            growBud(&p->tree, b, n, p->season);
+            for (int i = 0; i < n; i++) {
+                enqueue(&G, b->p_fils[i]);
+            }
+        }
+        else {
+            enqueue (&G, b);
+        }
+    }
+    p->buds = G;
+}
+
+void clearBuds(t_TreeStep *p) {
+    while (!isEmptyQueue(p->buds)) {
+        dequeue (&p->buds);
+    }
+}
