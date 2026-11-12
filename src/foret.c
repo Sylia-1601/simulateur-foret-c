@@ -74,3 +74,15 @@ void addTreeToGrid(t_foret *f, t_rameau *r) {
     addBranchToGrid(f, r);
     for (int i = 0; i < r->nb_fils; i++) addTreeToGrid(f, r->p_fils[i]);
 }
+
+void computeLight(t_foret *f) {
+    if (f == NULL) return;
+    for (int c = 0; c < f->C; c++) {
+        double current_light = 1.0;
+        for (int r = f->HMAX - 1; r >= 0; r--) {
+            f->lumiere[r][c] = current_light;
+            int n = f->occupation[r][c];
+            for (int k = 0; k < n; k++) current_light *= (1.0 - f->A);
+        }
+    }
+}
