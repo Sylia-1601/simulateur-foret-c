@@ -15,6 +15,8 @@ typedef struct s_arbre_foret {
     int tronque;          // 1 si l'arbre a atteint P_max rameaux : il ne pousse plus
 } t_arbre_foret;
 
+t_arbre_foret createForestTree(int id, float x, float y, int seed);
+void freeForestTree(t_arbre_foret *a);
 /**
  * @brief fait pousser les bourgeons d'un rameau selon la lumière
  * @param a : l'arbre de la forêt
