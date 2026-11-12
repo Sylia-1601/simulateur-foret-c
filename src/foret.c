@@ -86,3 +86,7 @@ void computeLight(t_foret *f) {
         }
     }
 }
+double getLight(t_foret *f, t_rameau *r) {
+    if (f == NULL || r == NULL) return 1.0;
+    return f->lumiere[rowOf(f, r->y)][columnOf(f, r->x)];
+}
