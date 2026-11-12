@@ -16,7 +16,8 @@ typedef struct s_foret {
     t_arbre_foret *trees;   // Tableau des arbres
     int **occupation;       // Grille d'occupation
     double **lumiere;       // Grille de lumière
-    int saison;             // Saison actuelle
+    int saison;   // Saison actuelle
+    int  seed;
 } t_foret;
 
 /* ---------------------------------------------------------------- code fourni (ne compile qu'une fois t_foret écrite) */
@@ -69,4 +70,11 @@ void freeForest(t_foret *f);
 
 void addBranchToGrid(t_foret *f, t_rameau *r);
 void addTreeToGrid(t_foret *f, t_rameau *r);
+
+void computeLight(t_foret *f);
+double getLight(t_foret *f, t_rameau *r);
+
+void plantForest(t_foret *f, int seed, int identique);
+
+void simulateForest(t_foret *f, int nbSaisons);
 #endif //FORET_FORET_H
