@@ -4,6 +4,20 @@
 #define FORET_FORET_H
 
 /* ---------------------------------------------------------------- à compléter : la structure t_foret, ici, avant le code fourni */
+#include "arbre_foret.h"
+
+typedef struct s_foret {
+    int K;                  // Nombre d'arbres
+    int E;                  // Espacement entre les arbres
+    int C;                  // Largeur de la forêt
+    int HMAX;               // Hauteur max de la grille
+    double A;               // Paramètre de lumière
+    int P_max;              // Nombre max de rameaux par arbre
+    t_arbre_foret *arbres;  // Tableau des arbres
+    int **occupation;       // Grille d'occupation
+    double **lumiere;       // Grille de lumière
+    int saison;             // Saison actuelle
+} t_foret;
 
 /* ---------------------------------------------------------------- code fourni (ne compile qu'une fois t_foret écrite) */
 
@@ -22,7 +36,34 @@ int columnOf(t_foret *f, float x);
  * @return la rangée, entre 0 et HMAX - 1
  */
 int rowOf(t_foret *f, float y);
-
 /* ---------------------------------------------------------------- à compléter : vos prototypes, à partir d'ici */
+
+void plantForest(t_foret *f, int seed, int identique);
+
+/**
+ * @brief fait pousser un arbre pendant une saison selon la lumière
+ * @param f : la forêt
+ * @param a : l'arbre à faire pousser
+ */
+void growSeasonInForest(t_foret *f, t_arbre_foret *a);
+
+/**
+ * @brief fait pousser toute la forêt pendant 1 saison
+ * @param f : la forêt
+ */
+void growForestSeason(t_foret *f);
+
+/**
+ * @brief simule la croissance de la forêt pendant plusieurs saisons
+ * @param f : la forêt
+ * @param S : le nombre de saisons
+ */
+void simulateForest(t_foret *f, int S);
+
+/**
+ * @brief libère la mémoire utilisée par la forêt
+ * @param f : la forêt
+ */
+void freeForest(t_foret *f);
 
 #endif //FORET_FORET_H
