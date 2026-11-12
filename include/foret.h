@@ -64,7 +64,7 @@ void simulateForest(t_foret *f, int S);
  * @brief libère la mémoire utilisée par la forêt
  * @param f : la forêt
  */
-t_foret createForest(int K, int E, int HMAX, float A, int P_max);
+t_foret createForest(int K, int E, int HMAX, float A,int P_max);
 void freeForest(t_foret *f);
 
 #endif //FORET_FORET_H
