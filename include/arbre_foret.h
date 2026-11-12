@@ -15,6 +15,19 @@ typedef struct s_arbre_foret {
     int tronque;          // 1 si l'arbre a atteint P_max rameaux : il ne pousse plus
 } t_arbre_foret;
 
+/**
+ * @brief fait pousser les bourgeons d'un rameau selon la lumière
+ * @param a : l'arbre de la forêt
+ * @param b : le rameau dont les bourgeons vont pousser
+ * @param n : le nombre de nouveaux rameaux à créer
+ * @param lumiere : la lumière reçue par le rameau
+ */
 void growBudInLight(t_arbre_foret *a, t_rameau *b, int n, double lumiere);
+
+/**
+ * @brief fait pousser un arbre pendant 1 saison selon la lumière
+ * @param a : l'arbre de la forêt
+ * @param lumiere : la lumière reçue
+ */
 void growSeason(t_arbre_foret *a, double lumiere);
 #endif //FORET_ARBRE_FORET_H
