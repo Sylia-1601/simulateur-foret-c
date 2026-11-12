@@ -75,7 +75,7 @@ void growBud(t_arbre *a, t_rameau *b, int n, int saison){
             p_fils[0] = fils;
             float direction = clampDirection(fils.dir);
             growBranch(a,b,saison, direction, fils.longueur);
-
+    }
 }
 
 
