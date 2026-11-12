@@ -8,8 +8,6 @@
 #include "croissance.h"
 #include "queue.h"
 
-/ code des fonctions exportées
-
 t_TreeStep createTreeStep (float x, float y, int seed){
     t_TreeStep step;
 
@@ -23,6 +21,7 @@ t_TreeStep createTreeStep (float x, float y, int seed){
     return step;
 
 }
+
 void growTreeStep(t_TreeStep *p) {
     p->season = p->season + 1;
     t_queue G = createEmptyQueue();
