@@ -16,7 +16,8 @@ typedef struct s_foret {
     t_arbre_foret *trees;   // Tableau des arbres
     int **occupation;       // Grille d'occupation
     double **lumiere;       // Grille de lumière
-    int saison;             // Saison actuelle
+    int saison;   // Saison actuelle
+    int seed;
 } t_foret;
 
 /* ---------------------------------------------------------------- code fourni (ne compile qu'une fois t_foret écrite) */
