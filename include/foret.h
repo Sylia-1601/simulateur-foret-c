@@ -75,4 +75,6 @@ void computeLight(t_foret *f);
 double getLight(t_foret *f, t_rameau *r);
 
 void plantForest(t_foret *f, int seed, int identique);
+
+void simulateForest(t_foret *f, int nbSaisons);
 #endif //FORET_FORET_H
