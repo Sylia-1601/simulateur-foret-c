@@ -3,6 +3,7 @@
 #include <math.h>
 #include "foret.h"
 #include <stddef.h>
+#include <stdlib.h>
 
 /* ---------------------------------------------------------------- code fourni */
 
@@ -36,6 +37,22 @@ int rowOf(t_foret *f, float y)
 }
 
 /* ---------------------------------------------------------------- à compléter : vos fonctions, à partir d'ici */
+
+t_foret createForest(int K, int E, int HMAX, float A, int P_max) {
+    t_foret f;
+    f.K = K; f.E = E; f.C = K * E; f.HMAX = HMAX; f.A = A; f.P_max = P_max;
+    f.seed = 0; f.saison = 0;
+    f.trees = (t_arbre_foret *)malloc(K * sizeof(t_arbre_foret));
+    f.occupation = (int **)malloc(HMAX * sizeof(int *));
+    f.lumiere = (double **)malloc(HMAX * sizeof(double *));
+    for (int r = 0; r < HMAX; r++) {
+        f.occupation[r] = (int *)calloc(f.C, sizeof(int));
+        f.lumiere[r] = (double *)malloc(f.C * sizeof(double));
+        for (int c = 0; c < f.C; c++) f.lumiere[r][c] = 1.0;
+    }
+    return f;
+}
+
 void addBranchToGrid(t_foret *f, t_rameau *r) {
     if (f == NULL || r == NULL) return;
     f->occupation[rowOf(f, r->y)][columnOf(f, r->x)]++;
