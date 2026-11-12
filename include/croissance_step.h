@@ -14,5 +14,7 @@ typedef struct {
 }t_TreeStep;          // le nom de votre nouveau type
 
 t_TreeStep createTreeStep(float x, float y, int seed);
+void growTreeStep(t_TreeStep *p);
+void clearBuds(t_TreeStep *p);
 
 #endif //FICHIERS_FOURNIS_CROISSANCE_STEP_H
