@@ -4,6 +4,20 @@
 #define FORET_FORET_H
 
 /* ---------------------------------------------------------------- à compléter : la structure t_foret, ici, avant le code fourni */
+#include "arbre_foret.h"
+
+typedef struct s_foret {
+    int K;                  // Nombre d'arbres
+    int E;                  // Espacement entre les arbres
+    int C;                  // Largeur de la forêt
+    int HMAX;               // Hauteur max de la grille
+    double A;               // Paramètre de lumière
+    int P_max;              // Nombre max de rameaux par arbre
+    t_arbre_foret *arbres;  // Tableau des arbres
+    int **occupation;       // Grille d'occupation
+    double **lumiere;       // Grille de lumière
+    int saison;             // Saison actuelle
+} t_foret;
 
 /* ---------------------------------------------------------------- code fourni (ne compile qu'une fois t_foret écrite) */
 
