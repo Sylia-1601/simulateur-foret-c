@@ -52,20 +52,17 @@ t_foret createForest(int K, int E, int HMAX, float A, int P_max) {
     }
     return f;
 }
-void freeForest(t_foret *f) {
-    if (f == NULL) return;
-    if (f->trees != NULL) {
-        for (int i = 0; i < f->K; i++) freeForestTree(&(f->trees[i]));
-        free(f->trees);
-    }
-    if (f->occupation != NULL) {
-        for (int r = 0; r < f->HMAX; r++) free(f->occupation[r]);
-        free(f->occupation);
-    }
-    if (f->lumiere != NULL) {
-        for (int r = 0; r < f->HMAX; r++) free(f->lumiere[r]);
-        free(f->lumiere);
-    }
+void  freeForest(t_foret *f) {
+    if  (f == NULL) return;
+    if  (f->trees != NULL) {
+         for (int i = 0; i < f->K; i++) freeForestTree(&(f->trees[i]));
+        free(f->trees);}
+    if  (f->occupation != NULL) {
+         for (int r = 0; r < f->HMAX; r++) free(f->occupation[r]);
+         free(f->occupation);}
+    if  (f->lumiere != NULL) {
+         for (int r = 0; r < f->HMAX; r++) free(f->lumiere[r]);
+         free(f->lumiere);}
 }
 
 void addBranchToGrid(t_foret *f, t_rameau *r) {
