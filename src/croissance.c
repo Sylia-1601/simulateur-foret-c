@@ -73,8 +73,7 @@ void growBud(t_arbre *a, t_rameau *b, int n, int saison){
             fils.dir = clampDirection(fils.dir);
             fils.longueur= randomBetween(0.7, 1.3);
             fils.saison = saison;
-            p_fils[i] = &fils;
-            growBranch(a,b,saison, fils.dir, fils.longueur);
+            p_fils[i] = growBranch(a,b,saison, fils.dir, fils.longueur);
     }
 }
 
