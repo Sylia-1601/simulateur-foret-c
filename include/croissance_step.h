@@ -8,7 +8,7 @@
 #include "queue.h"
 
 typedef struct {
-    t_arbre tree; // l'arbre
+    t_arbre arbre; // l'arbre
     t_queue buds; // la file des bourgeons
     int season; // la saison en cours
 }t_TreeStep;          // le nom de votre nouveau type

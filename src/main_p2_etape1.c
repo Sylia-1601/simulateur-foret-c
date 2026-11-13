@@ -35,7 +35,7 @@ int main(void)
     // un arbre créé : ses mesures sont celles que calculent les fonctions récursives
     a = createForestTree(0, 0, 1, 1);
     printf("createForestTree(0, 0, 1, 1) : tenues à jour  %d rameau, hauteur %d, cime %.0f, extension %.0f, %d bourgeon\n",
-           a.step.arbre.nb_rameaux, a.hauteur, a.cime, a.xmax - a.xmin, a.nb_bourgeons);
+           a.step.arbre.nb_rameaux, a.hauteur, a.cime, a.xmax - a.xmin, a.nb_bourgeons); 
     printf("                               récursives     %d rameau, hauteur %d, cime %.0f, extension %.0f, %d bourgeon\n",
            countBranches(a.step.arbre.pied), computeHeight(a.step.arbre.pied), computeTop(a.step.arbre.pied),
            computeXMax(a.step.arbre.pied) - computeXMin(a.step.arbre.pied), countBuds(a.step.arbre.pied));

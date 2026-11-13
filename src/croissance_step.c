@@ -11,10 +11,10 @@
 t_TreeStep createTreeStep (float x, float y, int seed){
     t_TreeStep step;
 
-    step.tree = createTree(x, y, seed);
+    step.arbre = createTree(x, y, seed);
 
     step.buds = createEmptyQueue();
-    enqueue(&step.buds, step.tree.pied);
+    enqueue(&step.buds, step.arbre.pied);
 
     step.season = 0;
 
@@ -32,7 +32,7 @@ void growTreeStep(t_TreeStep *p) {
         if (canGrow(95)) {
             //est-ce que le bourgeon pousse cette saison ?//
             int n = howManyBranches (70,25); // si oui alors on calcule le nbre de branches//
-            growBud(&p->tree, b, n, p->season);
+            growBud(&p->arbre, b, n, p->season);
             for (int i = 0; i < n; i++) {
                 enqueue(&G, b->p_fils[i]);
             }

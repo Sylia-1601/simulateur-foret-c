@@ -32,7 +32,7 @@ void growBudInLight(t_arbre_foret *a, t_rameau *b, int n, double lumiere)
         u = randomBetween(0.7, 1.3);
         longueur = (0.5 + 0.5 * lumiere) * u;
 
-        b->p_fils[i] = growBranch(&(a->step.tree), b, a->step.season, direction, longueur);
+        b->p_fils[i] = growBranch(&(a->step.arbre), b, a->step.season, direction, longueur);
     }
 
     b->nb_fils = n;
@@ -162,7 +162,7 @@ t_arbre_foret createForestTree(int id, float x, float y, int seed) {
     a.id = id;
     a.hauteur = 0;
     a.cime = y;
-    axmin = x;
+    a.xmin = x;
     a.xmax = x;
     a.nb_bourgeons = 1;
     a.tronque = 0;
@@ -172,5 +172,5 @@ t_arbre_foret createForestTree(int id, float x, float y, int seed) {
 }
 void freeForestTree(t_arbre_foret *a) {
     clearBuds(&a->step);
-    freeBranches(a->step.tree.pied);
+    freeBranches(a->step.arbre.pied);
 }
