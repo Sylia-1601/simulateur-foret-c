@@ -53,8 +53,9 @@ int howManyBranches(float p1, float p2) {
 
 void growBud(t_arbre *a, t_rameau *b, int n, int saison){
 
-    t_rameau*p_fils;
+    t_rameau **p_fils;
     p_fils = malloc(n * sizeof(t_rameau *));
+    b->p_fils = p_fils;
     b->nb_fils = n;
 
     for (int i = 0; i < n; i++) {
@@ -69,12 +70,11 @@ void growBud(t_arbre *a, t_rameau *b, int n, int saison){
                 else{fils.dir = b->dir + randomBetween(30, 60);}
 
             }
-            fils.dir = b->dir + randomBetween(-10, 10);
+            fils.dir = clampDirection(fils.dir);
             fils.longueur= randomBetween(0.7, 1.3);
             fils.saison = saison;
-            p_fils[0] = fils;
-            float direction = clampDirection(fils.dir);
-            growBranch(a,b,saison, direction, fils.longueur);
+            p_fils[i] = &fils;
+            growBranch(a,b,saison, fils.dir, fils.longueur);
     }
 }
 
