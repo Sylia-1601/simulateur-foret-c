@@ -56,11 +56,13 @@ int canGrowInLight(double lumiere)
 
 int howManyBranchesInLight(double lumiere) {
     if (lumiere > 0.7) {
-        return drawFromTable({70,25,5},3) + 1;
+        float t[] = {70,25,5};
+        return drawFromTable(t,3) + 1;
     }
 
     else if (lumiere >= 0.15) {
-        return drawFromTable({85,15},2) + 1;
+        float t[] = {85,15};
+        return drawFromTable(t,2) + 1;
     }
     else {
         float t[] = {100};
