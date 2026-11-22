@@ -20,6 +20,7 @@ typedef struct s_foret {
     int  seed;
 } t_foret;
 
+
 /* ---------------------------------------------------------------- code fourni (ne compile qu'une fois t_foret écrite) */
 
 /***

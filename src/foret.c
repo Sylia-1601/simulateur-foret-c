@@ -38,7 +38,6 @@ int rowOf(t_foret *f, float y)
 
     return r;
 }
-
 /* ---------------------------------------------------------------- à compléter : vos fonctions, à partir d'ici */
 
 t_foret createForest(int K, int E, int HMAX, float A, int P_max) {

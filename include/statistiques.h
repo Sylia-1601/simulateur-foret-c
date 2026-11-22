@@ -86,7 +86,6 @@ void displaySummary(double v[], int n);
 void histoToSVG(int effectifs[], int nb_classes, double min, double largeur, const char *titre, const char *nom_fichier);
 
 /* ---------------------------------------------------------------- à compléter : vos prototypes, à partir d'ici */
-
 /***
  * @brief Calcule l'histogramme d'un tableau de valeurs.
  *

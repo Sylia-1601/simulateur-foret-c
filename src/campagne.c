@@ -77,3 +77,4 @@ int runCampaign(t_campagne c)
 
     return 1;
 }
+

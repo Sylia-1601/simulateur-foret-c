@@ -6,6 +6,7 @@
 #define H_MAX 160
 #define P_MAX 20000
 
+
 typedef struct s_campagne {
     int K, E, S;                // nombre d'arbres, écartement, nombre de saisons
     double A;                   // part de lumière retenue par une extrémité de rameau
