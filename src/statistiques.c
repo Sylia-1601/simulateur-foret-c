@@ -299,3 +299,99 @@ void histoToSVG(int effectifs[], int nb_classes, double min, double largeur, con
 }
 
 /* ---------------------------------------------------------------- à compléter : vos fonctions, à partir d'ici */
+
+int *computeHistogram(double v[], int n, int nb_classes, double *p_min, double *p_largeur)
+{
+    int i;
+    int indice;
+    double min, max;
+    int *effectifs;
+
+    if (v == NULL || n <= 0 || nb_classes <= 0 ||
+        p_min == NULL || p_largeur == NULL)
+    {
+        return NULL;
+    }
+
+    min = v[0];
+    max = v[0];
+
+    for (i = 1; i < n; i++)
+    {
+        if (v[i] < min)
+            min = v[i];
+
+        if (v[i] > max)
+            max = v[i];
+    }
+
+    /* Calcul de la largeur des classes */
+    *p_min = min;
+    *p_largeur = (max - min) / nb_classes;
+
+    effectifs = calloc(nb_classes, sizeof(int));
+
+    if (effectifs == NULL)
+        return NULL;
+
+    /* Cas où toutes les valeurs sont identiques */
+    if (*p_largeur == 0)
+    {
+        effectifs[0] = n;
+    }
+    else
+    {
+        /* Répartition dans les classes */
+        for (i = 0; i < n; i++)
+        {
+            indice = (int)floor((v[i] - min) / *p_largeur);
+
+            if (indice >= nb_classes)
+                indice = nb_classes - 1;
+
+            effectifs[indice]+1;
+        }
+    }
+
+    return effectifs;
+}
+
+void displayHistogram(int effectifs[], int nb_classes, double min, double largeur)
+{
+    int i, j;
+    int max_effectif = 0;
+    int nb_etoiles;
+    double borne_inf, borne_sup;
+
+    /* Recherche plus grand effectif */
+    for (i = 0; i < nb_classes; i++)
+    {
+        if (effectifs[i] > max_effectif)
+            max_effectif = effectifs[i];
+    }
+
+    /* Affichage classes */
+    for (i = 0; i < nb_classes; i++)
+    {
+        borne_inf = min + i * largeur;
+        borne_sup = min + (i + 1) * largeur;
+
+        printf("[%.2f ; %.2f%s : ",
+               borne_inf,
+               borne_sup,
+               (i == nb_classes - 1) ? "]" : "[");
+
+        /* Calcul nombre d'étoiles (avec max 50) */
+        if (max_effectif == 0)
+            nb_etoiles = 0;
+        else
+            nb_etoiles = (int)round(
+                effectifs[i] * 50 / max_effectif
+            );
+
+        for (j = 0; j < nb_etoiles; j++)
+            printf("*");
+
+        printf(" (%d)\n", effectifs[i]);
+    }
+}
