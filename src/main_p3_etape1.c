@@ -1,3 +1,8 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "campagne.h"
+
 int main(int argc, char *argv[]){
     t_campagne c = createCampaign();    // valeurs par défaut
     int ok = 1;
@@ -57,5 +62,4 @@ int main(int argc, char *argv[]){
     }
 
     return 0;
-}
 }

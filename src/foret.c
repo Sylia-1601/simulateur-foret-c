@@ -10,18 +10,6 @@ float clampDirection(float);
 
 /* ---------------------------------------------------------------- code fourni */
 
-/* foret.c : partie 2, étapes 4 à 6 — la forêt, ses grilles d'occupation et de lumière, sa pousse (code fourni, à compléter) */
-
-#include <math.h>
-#include "foret.h"
-#include <stddef.h>
-#include <stdlib.h>
-#include "alea.h"
-#include "croissance_lumiere.h"
-float clampDirection(float);
-
-/* ---------------------------------------------------------------- code fourni */
-
 int columnOf(t_foret *f, float x)
 {
     // en C, -1 % 12 vaut -1 : on ramène le reste entre 0 et C - 1

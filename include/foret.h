@@ -13,7 +13,7 @@ typedef struct s_foret {
     int HMAX;               // Hauteur max de la grille
     double A;               // Paramètre de lumière
     int P_max;              // Nombre max de rameaux par arbre
-    t_arbre_foret *trees;   // Tableau des arbres
+    t_arbre_foret *arbres;   // Tableau des arbres
     int **occupation;       // Grille d'occupation
     double **lumiere;       // Grille de lumière
     int saison;   // Saison actuelle

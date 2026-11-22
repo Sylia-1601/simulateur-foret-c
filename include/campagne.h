@@ -7,12 +7,12 @@
 #define P_MAX 20000
 
 typedef struct s_campagne {
-    int K,E,S;
-    double A;
-    int R;
-    int graine ;
-    int identique ;
-    char sortie[256];
+    int K, E, S;                // nombre d'arbres, écartement, nombre de saisons
+    double A;                   // part de lumière retenue par une extrémité de rameau
+    int R;                      // nombre de forêts à simuler
+    int graine;                 // la forêt numéro r est plantée avec la graine graine + r
+    int identique;              // 1 : plantation identique
+    char sortie[256];  // début du nom des deux fichiers de résultats
 } t_campagne;
 
 t_campagne createCampaign(void);
