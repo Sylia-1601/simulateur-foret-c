@@ -10,6 +10,18 @@ float clampDirection(float);
 
 /* ---------------------------------------------------------------- code fourni */
 
+/* foret.c : partie 2, étapes 4 à 6 — la forêt, ses grilles d'occupation et de lumière, sa pousse (code fourni, à compléter) */
+
+#include <math.h>
+#include "foret.h"
+#include <stddef.h>
+#include <stdlib.h>
+#include "alea.h"
+#include "croissance_lumiere.h"
+float clampDirection(float);
+
+/* ---------------------------------------------------------------- code fourni */
+
 int columnOf(t_foret *f, float x)
 {
     // en C, -1 % 12 vaut -1 : on ramène le reste entre 0 et C - 1
@@ -45,7 +57,7 @@ t_foret createForest(int K, int E, int HMAX, float A, int P_max) {
     t_foret f;
     f.K = K; f.E = E; f.C = K * E; f.HMAX = HMAX; f.A = A; f.P_max = P_max;
     f.seed = 0; f.saison = 0;
-    f.trees = (t_arbre_foret *)malloc(K * sizeof(t_arbre_foret));
+    f.arbres = (t_arbre_foret *)malloc(K * sizeof(t_arbre_foret));
     f.occupation = (int **)malloc(HMAX * sizeof(int *));
     f.lumiere = (double **)malloc(HMAX * sizeof(double *));
     for (int r = 0; r < HMAX; r++) {
@@ -57,9 +69,9 @@ t_foret createForest(int K, int E, int HMAX, float A, int P_max) {
 }
 void  freeForest(t_foret *f) {
     if  (f == NULL) return;
-    if  (f->trees != NULL) {
-         for (int i = 0; i < f->K; i++) freeForestTree(&(f->trees[i]));
-        free(f->trees);}
+    if  (f->arbres != NULL) {
+         for (int i = 0; i < f->K; i++) freeForestTree(&(f->arbres[i]));
+        free(f->arbres);}
     if  (f->occupation != NULL) {
          for (int r = 0; r < f->HMAX; r++) free(f->occupation[r]);
          free(f->occupation);}
@@ -100,17 +112,17 @@ void plantForest(t_foret *f, int seed, int identique) {
     f->saison = 0;
     for (int i = 0; i < f->K; i++) {
         float x = (float)i * (float)f->E + ((float)f->E / 2.0f);
-        f->trees[i] = createForestTree(i, x, 1.0f, seed);
+        f->arbres[i] = createForestTree(i, x, 1.0f, seed);
     }
     randomInit((uint64_t)seed);
     for (int i = 0; i < f->K; i++) {
         if (!identique) {
             float y = (float)randomBetween(0.5, 1.5);
-            f->trees[i].step.tree.pied->y = y;
-            f->trees[i].step.tree.pied->longueur = y;
-            f->trees[i].cime = y;
+            f->arbres[i].step.arbre.pied->y = y;
+            f->arbres[i].step.arbre.pied->longueur = y;
+            f->arbres[i].cime = y;
         }
-        addBranchToGrid(f, f->trees[i].step.tree.pied);
+        addBranchToGrid(f, f->arbres[i].step.arbre.pied);
     }
 
 }
@@ -120,7 +132,7 @@ void plantForest(t_foret *f, int seed, int identique) {
         for (int s = 1; s <= nbSaisons; s++) {
             computeLight(f);
             for (int k = 0; k < f->K; k++) {
-                t_arbre_foret *a = &(f->trees[k]);
+                t_arbre_foret *a = &(f->arbres[k]);
                 if (a->tronque) continue;
                 t_queue g = createEmptyQueue();
                 while (!isEmptyQueue(a->step.buds)) {
@@ -140,7 +152,7 @@ void plantForest(t_foret *f, int seed, int identique) {
                             }
                             double u = randomBetween(0.7, 1.3);
                             float lg = (float)((0.5 + 0.5 * L) * u);
-                            t_rameau *fils = growBranch(&(a->step.tree), b, s, dir, lg);
+                            t_rameau *fils = growBranch(&(a->step.arbre), b, s, dir, lg);
                             b->p_fils[i] = fils;
                             if (fils->gen > a->hauteur) a->hauteur = fils->gen;
                             if (fils->y > a->cime) a->cime = fils->y;
@@ -154,7 +166,7 @@ void plantForest(t_foret *f, int seed, int identique) {
                     } else enqueue(&g, b);
                 }
                 a->step.buds = g;
-                if (a->step.tree.nb_rameaux >= f->P_max) a->tronque = 1;
+                if (a->step.arbre.nb_rameaux >= f->P_max) a->tronque = 1;
             }
             f->saison++;
         }
