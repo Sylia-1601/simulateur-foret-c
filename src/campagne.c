@@ -2,7 +2,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#include <string.h>
 #include "campagne.h"
+#include "foret.h"
 
 t_campagne createCampaign(void) {
     t_campagne campagne;
@@ -13,7 +15,7 @@ t_campagne createCampaign(void) {
     campagne.R = 1;
     campagne.graine = 1;
     campagne.identique = 0;
-    campagne.sortie = "output/campagne";
+    strcpy(campagne.sortie, "output/campagne");
     return campagne;
 }
 
@@ -21,8 +23,8 @@ t_campagne createCampaign(void) {
 int runCampaign(t_campagne c)
 {
     clock_t debut = clock();
-    char nom_arbres[LONGUEUR_NOM];
-    char nom_forets[LONGUEUR_NOM];
+    char nom_arbres[256];
+    char nom_forets[256];
     sprintf(nom_arbres, "%s_arbres.csv", c.sortie);
     sprintf(nom_forets, "%s_forets.csv", c.sortie);
 
@@ -37,13 +39,13 @@ int runCampaign(t_campagne c)
         fclose(f_arbres);
         return 0;}
 
-    fprintf(f_arbres, "# K=%d E=%d A=%.3f S=%d R=%d graine=%d identique=%d HMAX=%d P_max=%d\n",c.K, c.E, c.A, c.S, c.R, c.graine, c.identique, HMAX, P_max);
+    fprintf(f_arbres, "# K=%d E=%d A=%.3f S=%d R=%d graine=%d identique=%d HMAX=%d P_max=%d\n",c.K, c.E, c.A, c.S, c.R, c.graine, c.identique, H_MAX, P_MAX);
     fprintf(f_arbres, "foret;arbre;rameaux;hauteur;cime;extension;tronque\n");
-    fprintf(f_forets, "# K=%d E=%d A=%.3f S=%d R=%d graine=%d identique=%d HMAX=%d P_max=%d\n",c.K, c.E, c.A, c.S, c.R, c.graine, c.identique, HMAX, P_max);
+    fprintf(f_forets, "# K=%d E=%d A=%.3f S=%d R=%d graine=%d identique=%d HMAX=%d P_max=%d\n",c.K, c.E, c.A, c.S, c.R, c.graine, c.identique, H_MAX, P_MAX);
     fprintf(f_forets, "foret;rameaux;cime_moy;extension_moy\n");
     for (int r = 0; r < c.R; r++)
     {
-        t_foret f = createForest(c.K, c.E, HMAX, c.A, P_max);
+        t_foret f = createForest(c.K, c.E, H_MAX, c.A, P_MAX);
         plantForest(&f, c.graine + r, c.identique);
         simulateForest(&f, c.S);
         int total_rameaux = 0;
@@ -52,11 +54,11 @@ int runCampaign(t_campagne c)
 
         for (int i = 0; i < c.K; i++)
         {
-            int nb_rameaux = f->arbres[i].step.arbre.nb_rameaux;
-            int hauteur = f->arbres[i].hauteur;
-            float cime = f->arbres[i].cime;
-            float extension = f->arbres[i].xmax - f->arbres[i].xmin;
-            int tronque = f->arbres[i].tronque;
+            int nb_rameaux = f.arbres[i].step.arbre.nb_rameaux;
+            int hauteur = f.arbres[i].hauteur;
+            float cime = f.arbres[i].cime;
+            float extension = f.arbres[i].xmax - f.arbres[i].xmin;
+            int tronque = f.arbres[i].tronque;
 
             fprintf(f_arbres, "%d;%d;%d;%d;%.3f;%.3f;%d\n",
                     r, i, nb_rameaux, hauteur, cime, extension, tronque);
